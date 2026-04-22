@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MetalERP Pro — Miscellaneous Metal Manufacturer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --steel: #1a2332;
+    --steel-mid: #243044;
+    --steel-light: #2e3d55;
+    --iron: #374a63;
+    --copper: #c8773a;
+    --copper-bright: #e8922a;
+    --silver: #8fa8c8;
+    --silver-light: #b8cfe8;
+    --white: #e8eef5;
+    --text: #c5d4e8;
+    --text-dim: #7a92b0;
+    --green: #3aad7a;
+    --green-dim: #2d8a60;
+    --red: #c84a4a;
+    --yellow: #d4a832;
+    --grid: rgba(140,180,220,0.06);
+    --border: rgba(140,180,220,0.12);
+    --border-bright: rgba(200,119,58,0.4);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--steel);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 100vh;
+    background-image:
+      repeating-linear-gradient(0deg, var(--grid) 0, var(--grid) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(90deg, var(--grid) 0, var(--grid) 1px, transparent 1px, transparent 40px);
+  }
+
+  /* ─── NAV ─────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(22,32,46,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-bright);
+    display: flex; align-items: center; gap: 0;
+    padding: 0 24px;
+    height: 52px;
+  }
+  .nav-brand {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--copper-bright);
+    letter-spacing: 2px;
+    margin-right: 32px;
+    white-space: nowrap;
+  }
+  .nav-brand span { color: var(--silver-light); }
+  nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0 14px; height: 52px;
+    display: flex; align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: all .2s; white-space: nowrap;
+    letter-spacing: .5px;
+  }
+  nav a:hover, nav a.active { color: var(--copper-bright); border-bottom-color: var(--copper-bright); }
+  .nav-badge {
+    margin-left: auto;
+    display: flex; gap: 16px; align-items: center;
+  }
+  .badge {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    padding: 3px 8px; border-radius: 2px;
+    background: rgba(200,119,58,0.15); color: var(--copper-bright);
+    border: 1px solid rgba(200,119,58,0.3);
+    letter-spacing: 1px;
+  }
+  .badge.green { background: rgba(58,173,122,0.15); color: var(--green); border-color: rgba(58,173,122,0.3); }
+
+  /* ─── PAGE SECTIONS ────────────────────── */
+  .page { display: none; padding: 28px 32px; }
+  .page.active { display: block; }
+
+  /* ─── HERO ────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--steel-mid) 0%, var(--steel-light) 100%);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--copper);
+    padding: 28px 32px; margin-bottom: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--white); letter-spacing: 1px;
+  }
+  .hero p { color: var(--text-dim); font-size: 13px; margin-top: 6px; }
+  .compliance-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ctag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    padding: 5px 12px; border-radius: 2px;
+    border: 1px solid; letter-spacing: 1px; font-weight: 500;
+  }
+  .ctag.aisc { border-color: var(--copper); color: var(--copper-bright); background: rgba(200,119,58,0.1); }
+  .ctag.iso { border-color: var(--silver); color: var(--silver-light); background: rgba(143,168,200,0.1); }
+
+  /* ─── KPI STRIP ───────────────────────── */
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 12px; margin-bottom: 28px;
+  }
+  .kpi {
+    background: var(--steel-mid);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--copper);
+    padding: 16px 14px;
+  }
+  .kpi-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 1.5px; text-transform: uppercase; }
+  .kpi-val { font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700; color: var(--white); margin: 4px 0 2px; }
+  .kpi-sub { font-size: 11px; color: var(--green); }
+  .kpi-sub.down { color: var(--red); }
+  .kpi-sub.warn { color: var(--yellow); }
+
+  /* ─── SECTION TITLE ───────────────────── */
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--white); letter-spacing: 1px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px; height: 18px;
+    background: var(--copper);
+    display: inline-block;
+  }
+
+  /* ─── MODULE GRID ─────────────────────── */
+  .module-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; margin-bottom: 28px;
+  }
+  .module-card {
+    background: var(--steel-mid);
+    border: 1px solid var(--border);
+    padding: 18px;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative; overflow: hidden;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }
+  .module-card.sales::before { background: #4a9eda; }
+  .module-card.planning::before { background: var(--yellow); }
+  .module-card.production::before { background: var(--copper); }
+  .module-card.quality::before { background: var(--green); }
+  .module-card.finance::before { background: #9a6dd4; }
+  .module-card.hr::before { background: #da4a7a; }
+  .module-card:hover { border-color: var(--copper); transform: translateY(-2px); }
+  .module-card h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--white); margin-bottom: 6px;
+  }
+  .module-card p { font-size: 11px; color: var(--text-dim); line-height: 1.6; }
+  .module-status {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+    letter-spacing: 1px; margin-top: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  .dot.warn { background: var(--yellow); }
+
+  /* ─── FLOWCHART L1 ────────────────────── */
+  .flow-container {
+    background: var(--steel-mid);
+    border: 1px solid var(--border);
+    padding: 28px; margin-bottom: 28px;
+    overflow-x: auto;
+  }
+  .flow-title {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    color: var(--copper-bright); letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .flow-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border-bright);
+  }
+
+  /* SVG Flowchart Styling */
+  .flow-svg { width: 100%; min-width: 900px; }
+
+  /* ─── L2 DEPT TABS ────────────────────── */
+  .dept-tabs {
+    display: flex; gap: 0; flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .dept-tab {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    padding: 10px 18px; cursor: pointer;
+    color: var(--text-dim); border-bottom: 2px solid transparent;
+    transition: all .2s; letter-spacing: .5px;
+    background: none; border-top: none; border-left: none; border-right: none;
+  }
+  .dept-tab:hover { color: var(--copper-bright); }
+  .dept-tab.active { color: var(--copper-bright); border-bottom-color: var(--copper-bright); }
+
+  .dept-flow { display: none; }
+  .dept-flow.active { display: block; }
+
+  /* ─── COMPLIANCE TABLE ────────────────── */
+  .compliance-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px; margin-bottom: 28px;
+  }
+  .compliance-card {
+    background: var(--steel-mid);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+  .compliance-card h4 {
+    font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 600;
+    color: var(--white); margin-bottom: 14px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .comp-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 7px 0; border-bottom: 1px solid var(--grid);
+    font-size: 12px;
+  }
+  .comp-row:last-child { border-bottom: none; }
+  .comp-code {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    color: var(--copper-bright); background: rgba(200,119,58,0.1);
+    padding: 2px 6px; border-radius: 2px; white-space: nowrap;
+    min-width: 100px;
+  }
+  .comp-desc { color: var(--text-dim); }
+
+  /* ─── DATA TABLE ──────────────────────── */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--copper-bright); padding: 10px 12px;
+    border-bottom: 1px solid var(--border-bright);
+    text-align: left; background: rgba(200,119,58,0.06);
+  }
+  td {
+    padding: 9px 12px; border-bottom: 1px solid var(--border);
+    font-size: 12px; color: var(--text);
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .status-chip {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+    padding: 2px 8px; border-radius: 2px; letter-spacing: .5px;
+  }
+  .chip-green { background: rgba(58,173,122,0.15); color: var(--green); border: 1px solid rgba(58,173,122,0.3); }
+  .chip-yellow { background: rgba(212,168,50,0.15); color: var(--yellow); border: 1px solid rgba(212,168,50,0.3); }
+  .chip-red { background: rgba(200,74,74,0.15); color: var(--red); border: 1px solid rgba(200,74,74,0.3); }
+  .chip-blue { background: rgba(74,158,218,0.15); color: #4a9eda; border: 1px solid rgba(74,158,218,0.3); }
+
+  /* ─── FORM ────────────────────────────── */
+  .form-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  .form-group label {
+    display: block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--text-dim); letter-spacing: 1px;
+    margin-bottom: 5px; text-transform: uppercase;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: var(--steel); border: 1px solid var(--border);
+    color: var(--text); padding: 8px 10px; font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px; outline: none; transition: border .2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--copper); }
+  .form-group textarea { resize: vertical; min-height: 70px; }
+  .btn {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    letter-spacing: 1px; padding: 9px 20px; cursor: pointer;
+    border: none; transition: all .2s;
+  }
+  .btn-primary { background: var(--copper); color: var(--steel); font-weight: 600; }
+  .btn-primary:hover { background: var(--copper-bright); }
+  .btn-outline { background: transparent; color: var(--copper-bright); border: 1px solid var(--copper); }
+  .btn-outline:hover { background: rgba(200,119,58,0.1); }
+  .btn-sm { padding: 5px 12px; font-size: 10px; }
+
+  .card {
+    background: var(--steel-mid); border: 1px solid var(--border);
+    padding: 20px; margin-bottom: 16px;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .mt16 { margin-top: 16px; }
+  .mt24 { margin-top: 24px; }
+  .mb16 { margin-bottom: 16px; }
+
+  /* ─── SCROLLBAR ───────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--steel); }
+  ::-webkit-scrollbar-thumb { background: var(--iron); border-radius: 3px; }
+
+  /* ─── ISO RIBBON ──────────────────────── */
+  .iso-ribbon {
+    background: linear-gradient(90deg, rgba(58,173,122,0.1), rgba(58,173,122,0.05));
+    border: 1px solid rgba(58,173,122,0.2);
+    border-left: 3px solid var(--green);
+    padding: 10px 16px; margin-bottom: 16px;
+    font-size: 11px; color: var(--text-dim);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .iso-ribbon strong { color: var(--green); font-family: 'IBM Plex Mono', monospace; }
+
+  /* ─── PROCESS STEP CARDS ──────────────── */
+  .process-steps {
+    display: flex; flex-direction: column; gap: 0;
+    position: relative;
+  }
+  .process-step {
+    display: flex; gap: 0; align-items: stretch;
+  }
+  .step-left {
+    width: 180px; min-width: 180px;
+    background: var(--steel-light);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex; flex-direction: column; justify-content: center;
+    text-align: right;
+  }
+  .step-left .step-num {
+    font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700;
+    color: var(--copper); opacity: .4; line-height: 1;
+  }
+  .step-left .step-dept {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    color: var(--text-dim); letter-spacing: 1px; margin-top: 4px;
+  }
+  .step-mid {
+    width: 60px; min-width: 60px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .step-node {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--copper); border: 3px solid var(--steel);
+    margin-top: 14px; z-index: 1; flex-shrink: 0;
+  }
+  .step-line {
+    flex: 1; width: 2px; background: var(--border-bright);
+  }
+  .step-right {
+    flex: 1;
+    background: var(--steel-mid); border: 1px solid var(--border);
+    padding: 14px 18px;
+  }
+  .step-right h4 {
+    font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 600;
+    color: var(--white); margin-bottom: 4px;
+  }
+  .step-right p { font-size: 11px; color: var(--text-dim); line-height: 1.6; }
+  .step-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .step-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+    padding: 2px 7px; border-radius: 2px; letter-spacing: .5px;
+  }
+  .tag-in { background: rgba(74,158,218,0.12); color: #4a9eda; border: 1px solid rgba(74,158,218,0.25); }
+  .tag-out { background: rgba(200,119,58,0.12); color: var(--copper-bright); border: 1px solid rgba(200,119,58,0.25); }
+  .tag-doc { background: rgba(58,173,122,0.12); color: var(--green); border: 1px solid rgba(58,173,122,0.25); }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">METAL<span>ERP</span></div>
+  <a href="#" class="active" onclick="showPage('dashboard',this)">DASHBOARD</a>
+  <a href="#" onclick="showPage('flowchart-l1',this)">L1 FLOW</a>
+  <a href="#" onclick="showPage('flowchart-l2',this)">L2 DEPT FLOWS</a>
+  <a href="#" onclick="showPage('modules',this)">MODULES</a>
+  <a href="#" onclick="showPage('compliance',this)">COMPLIANCE</a>
+  <a href="#" onclick="showPage('orders',this)">ORDERS</a>
+  <a href="#" onclick="showPage('production',this)">PRODUCTION</a>
+  <a href="#" onclick="showPage('quality',this)">QUALITY</a>
+  <a href="#" onclick="showPage('inventory',this)">INVENTORY</a>
+  <a href="#" onclick="showPage('finance',this)">FINANCE</a>
+  <div class="nav-badge">
+    <span class="badge green">ISO 9001:2015</span>
+    <span class="badge">AISC 360</span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ DASHBOARD ═══ -->
+<div id="dashboard" class="page active">
+  <div class="hero">
+    <div>
+      <h1>MetalERP Pro</h1>
+      <p>Integrated ERP for Miscellaneous Metal Manufacturers · AISC 360 + ISO 9001:2015 Compliant</p>
+    </div>
+    <div class="compliance-tags">
+      <span class="ctag aisc">AISC 360-22</span>
+      <span class="ctag iso">ISO 9001:2015</span>
+      <span class="ctag iso">ISO 45001:2018</span>
+      <span class="ctag aisc">AWS D1.1</span>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label">Open Orders</div>
+      <div class="kpi-val">47</div>
+      <div class="kpi-sub">↑ 8 this week</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">On-Time Delivery</div>
+      <div class="kpi-val">94%</div>
+      <div class="kpi-sub">↑ 2.1% vs last month</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Scrap Rate</div>
+      <div class="kpi-val">1.8%</div>
+      <div class="kpi-sub warn">↑ 0.3% — review</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Jobs In Progress</div>
+      <div class="kpi-val">23</div>
+      <div class="kpi-sub">3 behind schedule</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">NCR Open</div>
+      <div class="kpi-val">5</div>
+      <div class="kpi-sub down">2 critical</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Revenue MTD</div>
+      <div class="kpi-val">₹2.4Cr</div>
+      <div class="kpi-sub">↑ 12% vs target</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="section-title">Active Job Orders</div>
+      <div class="card" style="padding:0">
+        <table>
+          <thead><tr><th>Job #</th><th>Customer</th><th>Item</th><th>Due</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>JO-2024-0198</td><td>Larsen & Toubro</td><td>Stair Stringers</td><td>28 Apr</td><td><span class="status-chip chip-green">ON TRACK</span></td></tr>
+            <tr><td>JO-2024-0197</td><td>Tata Projects</td><td>Handrail Assemblies</td><td>25 Apr</td><td><span class="status-chip chip-yellow">AT RISK</span></td></tr>
+            <tr><td>JO-2024-0195</td><td>Shapoorji</td><td>Grating Panels</td><td>22 Apr</td><td><span class="status-chip chip-red">DELAYED</span></td></tr>
+            <tr><td>JO-2024-0193</td><td>NPCIL</td><td>Pipe Supports</td><td>30 Apr</td><td><span class="status-chip chip-green">ON TRACK</span></td></tr>
+            <tr><td>JO-2024-0191</td><td>BHEL</td><td>Structural Frames</td><td>05 May</td><td><span class="status-chip chip-blue">IN PLANNING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">Quality Alerts</div>
+      <div class="card" style="padding:0">
+        <table>
+          <thead><tr><th>NCR #</th><th>Stage</th><th>Issue</th><th>Priority</th></tr></thead>
+          <tbody>
+            <tr><td>NCR-2024-048</td><td>Final Inspection</td><td>Weld undercut — AWS D1.1</td><td><span class="status-chip chip-red">CRITICAL</span></td></tr>
+            <tr><td>NCR-2024-047</td><td>In-Process</td><td>Dimensional tolerance ±1.5mm</td><td><span class="status-chip chip-yellow">MAJOR</span></td></tr>
+            <tr><td>NCR-2024-046</td><td>Incoming RM</td><td>Mill cert mismatch IS 2062</td><td><span class="status-chip chip-red">CRITICAL</span></td></tr>
+            <tr><td>NCR-2024-045</td><td>Surface Finish</td><td>Paint DFT below spec</td><td><span class="status-chip chip-yellow">MAJOR</span></td></tr>
+            <tr><td>NCR-2024-044</td><td>Final</td><td>Galv thickness 75μm vs 85μm</td><td><span class="status-chip chip-yellow">MINOR</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ L1 FLOW ═══ -->
+<div id="flowchart-l1" class="page">
+  <div class="hero">
+    <div>
+      <h1>Level 1 — Overall Business Flow</h1>
+      <p>End-to-end process flow: Customer Inquiry → Order Closure · AISC/ISO Compliant</p>
+    </div>
+    <div class="compliance-tags">
+      <span class="ctag aisc">ISO 9001 Cl.8</span>
+      <span class="ctag iso">Process Approach</span>
+    </div>
+  </div>
+
+  <div class="iso-ribbon">
+    <strong>ISO 9001:2015 Cl.4.4</strong> — This Level 1 flowchart documents the Quality Management System process interactions as required under the process approach framework.
+  </div>
+
+  <div class="flow-container">
+    <div class="flow-title">L1 — END-TO-END PROCESS MAP</div>
+    <svg class="flow-svg" viewBox="0 0 1100 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#c8773a"/>
+        </marker>
+        <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#3aad7a"/>
+        </marker>
+        <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#c84a4a"/>
+        </marker>
+      </defs>
+
+      <!-- Column headers -->
+      <rect x="10" y="10" width="140" height="760" rx="2" fill="rgba(74,158,218,0.06)" stroke="rgba(74,158,218,0.15)" stroke-width="1"/>
+      <rect x="160" y="10" width="140" height="760" rx="2" fill="rgba(212,168,50,0.05)" stroke="rgba(212,168,50,0.12)" stroke-width="1"/>
+      <rect x="310" y="10" width="140" height="760" rx="2" fill="rgba(200,119,58,0.06)" stroke="rgba(200,119,58,0.15)" stroke-width="1"/>
+      <rect x="460" y="10" width="140" height="760" rx="2" fill="rgba(200,119,58,0.04)" stroke="rgba(200,119,58,0.1)" stroke-width="1"/>
+      <rect x="610" y="10" width="140" height="760" rx="2" fill="rgba(58,173,122,0.05)" stroke="rgba(58,173,122,0.12)" stroke-width="1"/>
+      <rect x="760" y="10" width="140" height="760" rx="2" fill="rgba(154,109,212,0.05)" stroke="rgba(154,109,212,0.12)" stroke-width="1"/>
+      <rect x="910" y="10" width="180" height="760" rx="2" fill="rgba(154,109,212,0.04)" stroke="rgba(154,109,212,0.1)" stroke-width="1"/>
+
+      <!-- Column labels -->
+      <text x="80" y="32" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#4a9eda" letter-spacing="1">SALES/CRM</text>
+      <text x="230" y="32" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#d4a832" letter-spacing="1">PLANNING</text>
+      <text x="380" y="32" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#c8773a" letter-spacing="1">PURCHASE</text>
+      <text x="530" y="32" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#e8922a" letter-spacing="1">PRODUCTION</text>
+      <text x="680" y="32" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#3aad7a" letter-spacing="1">QUALITY</text>
+      <text x="830" y="32" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#9a6dd4" letter-spacing="1">DISPATCH</text>
+      <text x="1000" y="32" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#9a6dd4" letter-spacing="1">FINANCE</text>
+
+      <!-- START -->
+      <ellipse cx="80" cy="65" rx="55" ry="18" fill="#4a9eda" opacity=".9"/>
+      <text x="80" y="70" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#0a1520" font-weight="600">START</text>
+
+      <!-- Node helper: rect boxes -->
+      <!-- 1: Customer Inquiry/RFQ -->
+      <rect x="25" y="95" width="110" height="40" rx="2" fill="#243044" stroke="#4a9eda" stroke-width="1.5"/>
+      <text x="80" y="111" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Customer</text>
+      <text x="80" y="125" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Inquiry / RFQ</text>
+
+      <!-- 2: Estimation & Quote -->
+      <rect x="25" y="155" width="110" height="40" rx="2" fill="#243044" stroke="#4a9eda" stroke-width="1.5"/>
+      <text x="80" y="171" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Estimation &amp;</text>
+      <text x="80" y="185" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Quotation</text>
+
+      <!-- Diamond: Order Confirm? -->
+      <polygon points="80,215 130,240 80,265 30,240" fill="#243044" stroke="#d4a832" stroke-width="1.5"/>
+      <text x="80" y="237" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="9" fill="#d4a832">Order</text>
+      <text x="80" y="249" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="9" fill="#d4a832">Confirmed?</text>
+
+      <!-- NO → Revise -->
+      <text x="18" y="248" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#c84a4a">NO</text>
+
+      <!-- YES arrow down -->
+      <text x="84" y="278" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#3aad7a">YES</text>
+
+      <!-- 3: SO + BOM -->
+      <rect x="25" y="285" width="110" height="40" rx="2" fill="#243044" stroke="#4a9eda" stroke-width="1.5"/>
+      <text x="80" y="301" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Sales Order +</text>
+      <text x="80" y="315" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">BOM / Routing</text>
+
+      <!-- Planning column -->
+      <!-- 4: MRP/MPS -->
+      <rect x="175" y="285" width="110" height="40" rx="2" fill="#243044" stroke="#d4a832" stroke-width="1.5"/>
+      <text x="230" y="301" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">MRP / MPS</text>
+      <text x="230" y="315" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Scheduling</text>
+
+      <!-- 5: Work Orders -->
+      <rect x="175" y="345" width="110" height="40" rx="2" fill="#243044" stroke="#d4a832" stroke-width="1.5"/>
+      <text x="230" y="361" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Work Order</text>
+      <text x="230" y="375" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Release</text>
+
+      <!-- Purchase column -->
+      <!-- 6: Purchase Req -->
+      <rect x="325" y="285" width="110" height="40" rx="2" fill="#243044" stroke="#c8773a" stroke-width="1.5"/>
+      <text x="380" y="301" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Purchase</text>
+      <text x="380" y="315" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Requisition</text>
+
+      <!-- 7: PO Issue -->
+      <rect x="325" y="345" width="110" height="40" rx="2" fill="#243044" stroke="#c8773a" stroke-width="1.5"/>
+      <text x="380" y="361" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">PO Issue &amp;</text>
+      <text x="380" y="375" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Vendor Confirm</text>
+
+      <!-- 8: GRN + Insp -->
+      <rect x="325" y="405" width="110" height="40" rx="2" fill="#243044" stroke="#c8773a" stroke-width="1.5"/>
+      <text x="380" y="421" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">GRN + Inward</text>
+      <text x="380" y="435" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Inspection</text>
+
+      <!-- Diamond: RM Accept? -->
+      <polygon points="380,455 430,478 380,501 330,478" fill="#243044" stroke="#3aad7a" stroke-width="1.5"/>
+      <text x="380" y="475" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="9" fill="#3aad7a">RM</text>
+      <text x="380" y="487" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="9" fill="#3aad7a">Accepted?</text>
+
+      <!-- Production column -->
+      <!-- 9: Issue to Shop -->
+      <rect x="475" y="345" width="110" height="40" rx="2" fill="#243044" stroke="#e8922a" stroke-width="1.5"/>
+      <text x="530" y="361" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Issue to Shop</text>
+      <text x="530" y="375" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Floor (MIV)</text>
+
+      <!-- 10: Operations -->
+      <rect x="475" y="405" width="110" height="40" rx="2" fill="#243044" stroke="#e8922a" stroke-width="1.5"/>
+      <text x="530" y="421" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Fabrication Ops</text>
+      <text x="530" y="435" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Cut/Weld/Fit</text>
+
+      <!-- 11: Sub-contract? -->
+      <polygon points="530,455 580,478 530,501 480,478" fill="#243044" stroke="#e8922a" stroke-width="1.5"/>
+      <text x="530" y="475" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="9" fill="#e8922a">Sub-</text>
+      <text x="530" y="487" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="9" fill="#e8922a">Contract?</text>
+
+      <!-- 12: Surface Finish / Assembly -->
+      <rect x="475" y="510" width="110" height="40" rx="2" fill="#243044" stroke="#e8922a" stroke-width="1.5"/>
+      <text x="530" y="526" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Surface Finish /</text>
+      <text x="530" y="540" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Assembly</text>
+
+      <!-- Quality column -->
+      <!-- 13: In-process QC -->
+      <rect x="625" y="405" width="110" height="40" rx="2" fill="#243044" stroke="#3aad7a" stroke-width="1.5"/>
+      <text x="680" y="421" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">In-Process</text>
+      <text x="680" y="435" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Inspection</text>
+
+      <!-- 14: Final QC -->
+      <rect x="625" y="510" width="110" height="40" rx="2" fill="#243044" stroke="#3aad7a" stroke-width="1.5"/>
+      <text x="680" y="526" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Final Inspection</text>
+      <text x="680" y="540" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">+ Test Cert</text>
+
+      <!-- Diamond: QC Pass? -->
+      <polygon points="680,560 730,583 680,606 630,583" fill="#243044" stroke="#3aad7a" stroke-width="1.5"/>
+      <text x="680" y="580" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="9" fill="#3aad7a">QC</text>
+      <text x="680" y="592" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="9" fill="#3aad7a">Pass?</text>
+
+      <!-- Dispatch column -->
+      <!-- 15: FG Store -->
+      <rect x="775" y="510" width="110" height="40" rx="2" fill="#243044" stroke="#9a6dd4" stroke-width="1.5"/>
+      <text x="830" y="526" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">FG Store &amp;</text>
+      <text x="830" y="540" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Packing</text>
+
+      <!-- 16: DC + Eway -->
+      <rect x="775" y="570" width="110" height="40" rx="2" fill="#243044" stroke="#9a6dd4" stroke-width="1.5"/>
+      <text x="830" y="586" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Delivery Challan</text>
+      <text x="830" y="600" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">+ E-way Bill</text>
+
+      <!-- 17: Dispatch + POD -->
+      <rect x="775" y="630" width="110" height="40" rx="2" fill="#243044" stroke="#9a6dd4" stroke-width="1.5"/>
+      <text x="830" y="646" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Dispatch &amp; POD</text>
+      <text x="830" y="660" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Confirmation</text>
+
+      <!-- Finance column -->
+      <!-- 18: Invoice -->
+      <rect x="925" y="570" width="150" height="40" rx="2" fill="#243044" stroke="#9a6dd4" stroke-width="1.5"/>
+      <text x="1000" y="586" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Tax Invoice (GST)</text>
+      <text x="1000" y="600" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">+ AR Entry</text>
+
+      <!-- 19: Payment -->
+      <rect x="925" y="630" width="150" height="40" rx="2" fill="#243044" stroke="#9a6dd4" stroke-width="1.5"/>
+      <text x="1000" y="646" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Payment Receipt</text>
+      <text x="1000" y="660" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">&amp; BRS</text>
+
+      <!-- 20: Job Cost Close -->
+      <rect x="925" y="690" width="150" height="40" rx="2" fill="#243044" stroke="#9a6dd4" stroke-width="1.5"/>
+      <text x="1000" y="706" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">Job Cost Closure</text>
+      <text x="1000" y="720" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="10" fill="#e8eef5">+ MIS Report</text>
+
+      <!-- END -->
+      <ellipse cx="1000" cy="755" rx="55" ry="16" fill="#3aad7a" opacity=".9"/>
+      <text x="1000" y="760" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#0a1520" font-weight="600">CLOSED</text>
+
+      <!-- ─── ARROWS ──────────────────────── -->
+      <!-- START → Inquiry -->
+      <line x1="80" y1="83" x2="80" y2="95" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Inquiry → Quote -->
+      <line x1="80" y1="135" x2="80" y2="155" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Quote → Diamond -->
+      <line x1="80" y1="195" x2="80" y2="215" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Diamond YES → SO -->
+      <line x1="80" y1="265" x2="80" y2="285" stroke="#3aad7a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- Diamond NO → left revise loop -->
+      <line x1="30" y1="240" x2="10" y2="240" stroke="#c84a4a" stroke-width="1.5"/>
+      <line x1="10" y1="240" x2="10" y2="172" stroke="#c84a4a" stroke-width="1.5"/>
+      <line x1="10" y1="172" x2="25" y2="172" stroke="#c84a4a" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+      <!-- SO → MRP -->
+      <line x1="135" y1="305" x2="175" y2="305" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- MRP → Work Orders -->
+      <line x1="230" y1="325" x2="230" y2="345" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- MRP → Purchase Req -->
+      <line x1="285" y1="305" x2="325" y2="305" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- PurchReq → PO -->
+      <line x1="380" y1="325" x2="380" y2="345" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- PO → GRN -->
+      <line x1="380" y1="385" x2="380" y2="405" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- GRN → Diamond RM? -->
+      <line x1="380" y1="445" x2="380" y2="455" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+      <!-- RM YES → issue to shop (crosses to prod) -->
+      <line x1="430" y1="478" x2="475" y2="365" stroke="#3aad7a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- RM NO → reject loop (left) -->
+      <line x1="330" y1="478" x2="310" y2="478" stroke="#c84a4a" stroke-width="1.5"/>
+      <line x1="310" y1="478" x2="310" y2="362" stroke="#c84a4a" stroke-width="1.5"/>
+      <line x1="310" y1="362" x2="325" y2="362" stroke="#c84a4a" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+      <!-- Work Order → issue to shop -->
+      <line x1="285" y1="365" x2="475" y2="365" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+      <!-- Issue to Shop → Operations -->
+      <line x1="530" y1="385" x2="530" y2="405" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Operations → Sub? -->
+      <line x1="530" y1="445" x2="530" y2="455" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Sub YES → note (right) -->
+      <line x1="580" y1="478" x2="610" y2="478" stroke="#d4a832" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <text x="615" y="474" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#d4a832">JW-PO</text>
+      <!-- Sub NO → Surface -->
+      <line x1="530" y1="501" x2="530" y2="510" stroke="#3aad7a" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+      <!-- Operations → In-Process QC -->
+      <line x1="585" y1="425" x2="625" y2="425" stroke="#3aad7a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- Surface → Final QC -->
+      <line x1="585" y1="530" x2="625" y2="530" stroke="#3aad7a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- In-Proc → Final -->
+      <line x1="680" y1="445" x2="680" y2="510" stroke="#3aad7a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- Final → QC Diamond -->
+      <line x1="680" y1="550" x2="680" y2="560" stroke="#3aad7a" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+      <!-- QC PASS → FG Store -->
+      <line x1="730" y1="583" x2="775" y2="530" stroke="#3aad7a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- QC FAIL → Rework (back) -->
+      <line x1="630" y1="583" x2="610" y2="583" stroke="#c84a4a" stroke-width="1.5"/>
+      <line x1="610" y1="583" x2="610" y2="525" stroke="#c84a4a" stroke-width="1.5"/>
+      <line x1="610" y1="525" x2="585" y2="525" stroke="#c84a4a" stroke-width="1.5" marker-end="url(#arr-red)"/>
+      <text x="593" y="553" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#c84a4a">REWORK</text>
+
+      <!-- FG → DC -->
+      <line x1="830" y1="550" x2="830" y2="570" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- DC → Dispatch -->
+      <line x1="830" y1="610" x2="830" y2="630" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- DC → Invoice -->
+      <line x1="885" y1="590" x2="925" y2="590" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+      <!-- Invoice → Payment -->
+      <line x1="1000" y1="610" x2="1000" y2="630" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Payment → Job Close -->
+      <line x1="1000" y1="670" x2="1000" y2="690" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Job Close → END -->
+      <line x1="1000" y1="730" x2="1000" y2="739" stroke="#3aad7a" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+      <!-- Legend -->
+      <rect x="20" y="710" width="280" height="55" rx="2" fill="rgba(22,32,46,0.8)" stroke="rgba(140,180,220,0.15)" stroke-width="1"/>
+      <text x="30" y="726" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#7a92b0">LEGEND:</text>
+      <line x1="30" y1="738" x2="55" y2="738" stroke="#c8773a" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="60" y="742" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#7a92b0">Main flow</text>
+      <line x1="110" y1="738" x2="135" y2="738" stroke="#3aad7a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <text x="140" y="742" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#7a92b0">Quality gate</text>
+      <line x1="200" y1="738" x2="225" y2="738" stroke="#c84a4a" stroke-width="1.5" marker-end="url(#arr-red)"/>
+      <text x="230" y="742" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#7a92b0">Rejection/Rework</text>
+      <line x1="30" y1="756" x2="55" y2="756" stroke="#d4a832" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <text x="60" y="760" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#7a92b0">Sub-contract path</text>
+    </svg>
+  </div>
+
+  <div class="iso-ribbon">
+    <strong>AISC 360-22</strong> — Quality control hold points (GRN Inspection, In-Process, Final) align with AISC Chapter N fabricator quality requirements. NCR traceability maintained per AWS D1.1 records.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ L2 DEPT FLOWS ═══ -->
+<div id="flowchart-l2" class="page">
+  <div class="hero">
+    <div>
+      <h1>Level 2 — Department Process Flows</h1>
+      <p>Detailed internal flows per department with decision gates and ISO document references</p>
+    </div>
+  </div>
+
+  <div class="dept-tabs">
+    <button class="dept-tab active" onclick="showDept('sales',this)">SALES & CRM</button>
+    <button class="dept-tab" onclick="showDept('planning',this)">PLANNING</button>
+    <button class="dept-tab" onclick="showDept('purchase',this)">PURCHASE</button>
+    <button class="dept-tab" onclick="showDept('production',this)">PRODUCTION</button>
+    <button class="dept-tab" onclick="showDept('quality',this)">QUALITY</button>
+    <button class="dept-tab" onclick="showDept('dispatch',this)">DISPATCH</button>
+    <button class="dept-tab" onclick="showDept('finance',this)">FINANCE</button>
+  </div>
+
+  <!-- SALES -->
+  <div id="dept-sales" class="dept-flow active">
+    <div class="iso-ribbon"><strong>ISO 9001 Cl.8.2</strong> — Requirements for products and services. Customer communication, review of requirements, changes. <strong style="color:#c8773a;margin-left:12px">AISC</strong> — Cost estimation per AISC Design Guide 3 / AWS D1.1 weld schedule.</div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">01</div><div class="step-dept">SALES</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Customer Inquiry / RFQ Receipt</h4>
+          <p>Receive inquiry via email, portal, or field. Log in CRM with source, date, estimated value. Assign to Sales Engineer. Set follow-up SLA (48 hrs for standard, 4 hrs for key accounts).</p>
+          <div class="step-tags"><span class="step-tag tag-in">INPUT: RFQ / Drawing / Spec</span><span class="step-tag tag-doc">DOC: CRM-F-001 Inquiry Log</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">02</div><div class="step-dept">ESTIMATING</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Technical Feasibility & Estimation</h4>
+          <p>Review drawings for AISC/IS 800 compliance. Prepare BOM with material grades (IS 2062 / ASTM A36). Estimate: material cost + labour hours per operation (SMAW/GMAW/FCAW) + overhead + sub-contract (if any). Apply margin.</p>
+          <div class="step-tags"><span class="step-tag tag-in">INPUT: IFC Drawings, IS 2062 MTC</span><span class="step-tag tag-doc">DOC: EST-F-002 Cost Sheet</span><span class="step-tag tag-out">OUTPUT: Cost Sheet</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">03</div><div class="step-dept">SALES</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Quotation Preparation & Approval</h4>
+          <p>Prepare formal quotation with scope, delivery schedule, payment terms. Internal approval: Sales Manager &gt;5L, VP &gt;25L. Submission to customer with validity period (30/60 days).</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: QT-F-003 Quote Register</span><span class="step-tag tag-out">OUTPUT: Signed Quotation</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">04</div><div class="step-dept">SALES</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Order Review & Acceptance (ISO Cl.8.2.3)</h4>
+          <p>On PO receipt: verify scope vs quote, delivery dates, payment terms, quality plan requirements, AISC/AWS standard applicability. Resolve deviations in writing before acceptance. Record contract review.</p>
+          <div class="step-tags"><span class="step-tag tag-in">INPUT: Customer PO</span><span class="step-tag tag-doc">DOC: SO-F-004 Contract Review Record</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">05</div><div class="step-dept">SALES</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Sales Order Creation & Handover</h4>
+          <p>Create SO in ERP with: drawing revision, material spec, delivery address, inspection clauses, painting spec (SSPC / AISC), packing standard. Handover to Planning & QC with IFC drawing package.</p>
+          <div class="step-tags"><span class="step-tag tag-out">OUTPUT: SO, Drawing Package, QCP</span><span class="step-tag tag-doc">DOC: SO-F-005 Handover Checklist</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANNING -->
+  <div id="dept-planning" class="dept-flow">
+    <div class="iso-ribbon"><strong>ISO 9001 Cl.8.1</strong> — Operational planning and control. <strong style="color:#c8773a;margin-left:12px">AISC COSP</strong> — Code of Standard Practice for Steel Buildings: drawing and approval process.</div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">01</div><div class="step-dept">PLANNING</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>BOM & Routing Creation</h4>
+          <p>Break down IFC drawings into multi-level BOM. Define material: section (UC/UB/ISA/ISC), plate (IS 2062 Gr.B), fasteners (IS 1367 Gr.8.8). Create routing with operations: Marking → Cutting → Drilling → Fitting → Welding → Grinding → Inspection → Painting. Assign work centres.</p>
+          <div class="step-tags"><span class="step-tag tag-in">INPUT: IFC Drawing, SO</span><span class="step-tag tag-doc">DOC: PLN-F-001 BOM Sheet</span><span class="step-tag tag-out">OUTPUT: BOM, Routing Card</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">02</div><div class="step-dept">PLANNING</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>MRP Run & Material Planning</h4>
+          <p>Run MRP against current stock. Net requirement = Gross requirement − Stock on hand − Stock in transit. Generate Purchase Requisitions for shortage. Check lead times vs delivery date. Raise alerts for critical items.</p>
+          <div class="step-tags"><span class="step-tag tag-out">OUTPUT: PR, Material Plan</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">03</div><div class="step-dept">PLANNING</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Capacity Planning & Scheduling</h4>
+          <p>Load work centres on Gantt chart. Identify bottlenecks (usually welding/fitting bay). Adjust shift planning or sub-contract overflow. Freeze schedule for D-30 to D-7, allow changes D-7 only with approval.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: PLN-F-003 Master Schedule</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">04</div><div class="step-dept">PLANNING</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Work Order Release</h4>
+          <p>Release Work Orders to shop floor with: Job Card, Drawing (stamped IFC), BOM, Weld Map, Routing. No work to start without released WO — ISO traceability requirement. Assign heat number tracking to material.</p>
+          <div class="step-tags"><span class="step-tag tag-out">OUTPUT: Work Order, Job Card, Drawing Package</span><span class="step-tag tag-doc">DOC: WO-F-004 Job Card</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PURCHASE -->
+  <div id="dept-purchase" class="dept-flow">
+    <div class="iso-ribbon"><strong>ISO 9001 Cl.8.4</strong> — Control of externally provided processes, products and services. Supplier evaluation, monitoring, re-evaluation.</div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">01</div><div class="step-dept">PURCHASE</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Supplier Qualification & AVL</h4>
+          <p>Maintain Approved Vendor List (AVL). New supplier: submit docs (ISO cert, NABL test reports, MTC samples, plant audit). Score on: quality, delivery, price, responsiveness. Annual re-evaluation. Critical item suppliers need QMS audit.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: PUR-F-001 AVL Register</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">02</div><div class="step-dept">PURCHASE</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>PR Review & PO Issuance</h4>
+          <p>Receive PR from MRP. Verify specification: IS grade, heat number traceability requirement (AISC N6.2), MTC requirement. Float RFQ to 3 AVL suppliers min. Compare on technical + commercial. Approval matrix: &lt;1L Purchase, &lt;10L Manager, &gt;10L VP. Issue PO with inspection clause.</p>
+          <div class="step-tags"><span class="step-tag tag-in">INPUT: PR, Drawing Spec</span><span class="step-tag tag-doc">DOC: PO-F-002 Purchase Order</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">03</div><div class="step-dept">STORES</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>GRN & Inward Inspection Trigger</h4>
+          <p>On material receipt: GRN with vehicle no., quantity, MTC reference, heat no. Tag all material with QC Hold tag until inspection cleared. No material to be issued to shop without QC release. Separate quarantine area for held material.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: GRN-F-003 Goods Receipt Note</span><span class="step-tag tag-out">OUTPUT: QC Hold Tag</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">04</div><div class="step-dept">PURCHASE</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Sub-contract Job Work PO</h4>
+          <p>For outsourced operations (laser cutting, CNC, galvanizing, powder coating, PWHT): issue JW-PO with: material details, drawing, acceptance criteria, return date. Track material sent/received register. Receive quality report on return.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: JW-F-004 Job Work Register</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTION -->
+  <div id="dept-production" class="dept-flow">
+    <div class="iso-ribbon"><strong>ISO 9001 Cl.8.5</strong> — Production and service provision. Control of production, identification & traceability, property belonging to customers. <strong style="color:#c8773a;margin-left:12px">AWS D1.1</strong> — Structural Welding Code governs welder qualification, WPS, PQR, weld inspection.</div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">01</div><div class="step-dept">STORES</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Material Issue Against Job (MIV)</h4>
+          <p>Issue material only against approved WO. Material Issue Voucher with heat no., quantity, UOM conversion (ton → pieces). Record lot traceability. Any excess return via MRV. Scrap from cutting logged separately per AISC scrap reporting.</p>
+          <div class="step-tags"><span class="step-tag tag-in">INPUT: WO, QC Released Material</span><span class="step-tag tag-doc">DOC: MIV-F-001 Material Issue Voucher</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">02</div><div class="step-dept">SHOP</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Marking, Cutting & Drilling</h4>
+          <p>Mark as per drawing. Plasma/oxy-fuel cut within tolerance (±1mm). Drill to nominal size. Transfer heat number to each cut piece with marker/stamp. Record actual dimensions. CNC nesting for plate optimization — record utilization %.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: PROD-F-002 Cutting List</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">03</div><div class="step-dept">SHOP</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Fit-up & Welding (AWS D1.1)</h4>
+          <p>Fit-up inspection before welding — dimension, root gap, alignment per WPS. Weld using qualified WPS/PQR. Welder must hold valid WQT (AWS D1.1 / IS 7318). Joint identification marked on weld map. Heat input recorded per pass. Pre-heat if required by spec.</p>
+          <div class="step-tags"><span class="step-tag tag-in">INPUT: WPS, PQR, Approved Weld Map</span><span class="step-tag tag-doc">DOC: WLD-F-003 Weld Record Sheet</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">04</div><div class="step-dept">SHOP</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Post-Weld Operations & Surface Prep</h4>
+          <p>Grinding, slag removal, straightening. Surface preparation: Sa 2.5 (blast) or St 3 (power tool). Primer application (zinc phosphate). Intermediate + finish coat per paint schedule. DFT check per coat with gauge calibrated to NABL standard.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: PAINT-F-004 Paint Record</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">05</div><div class="step-dept">SHOP</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Job Card Closure & WIP Booking</h4>
+          <p>Operator records actual time per operation on Job Card. System books actual labour cost + material cost. Variance vs standard flagged automatically. WIP moves to FG bay after QC final clearance only.</p>
+          <div class="step-tags"><span class="step-tag tag-out">OUTPUT: Completed Job, Actual Cost Data</span><span class="step-tag tag-doc">DOC: WO-F-005 Job Card Closure</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUALITY -->
+  <div id="dept-quality" class="dept-flow">
+    <div class="iso-ribbon"><strong>ISO 9001 Cl.8.6, 8.7</strong> — Release of products, control of nonconforming outputs. <strong style="color:#c8773a;margin-left:12px">AISC N Chapter</strong> — Fabricator quality requirements, NDT, dimensional inspection, surface preparation, marking/erection marks.</div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">01</div><div class="step-dept">QC</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Inward Inspection (Incoming Material)</h4>
+          <p>Check MTC vs PO spec: grade, heat no., chemical composition, mechanical properties (UTS, YS, elongation). Visual inspection for surface defects. Dimensional check of sections. NABL test for critical items. Accept/Reject/Conditional acceptance. Update QC Hold Tag to Green/Red.</p>
+          <div class="step-tags"><span class="step-tag tag-in">INPUT: GRN, MTC, PO Spec</span><span class="step-tag tag-doc">DOC: QC-F-001 Inward Inspection Report</span><span class="step-tag tag-out">OUTPUT: Green/Red QC Tag</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">02</div><div class="step-dept">QC</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Fit-up Inspection (Before Welding)</h4>
+          <p>Mandatory hold point before welding. Check: root gap, joint angle, alignment, tack weld quality, heat number transfer. Sign on Weld Map. No welding without QC sign-off. Record in ITP (Inspection & Test Plan).</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: QC-F-002 ITP / Fit-up Record</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">03</div><div class="step-dept">QC</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>In-Process Weld Inspection (AWS D1.1)</h4>
+          <p>Visual weld inspection per AWS D1.1 Table 6.1. Check: undercut, porosity, cracks, spatter, weld profile. NDT as per QCP: UT, MT, RT, PT based on joint class. Welder ID recorded against each weld joint. NCR raised for non-conformances.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: QC-F-003 Weld Visual Report + NDT Report</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">04</div><div class="step-dept">QC</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Final Dimensional & Surface Inspection</h4>
+          <p>Final dimensional check per drawing: overall dimensions ±2mm, hole positions ±1mm, flatness, squareness. Surface prep and paint DFT check. Erection mark verification per AISC COSP. Holiday test for critical coatings.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: QC-F-004 Final Inspection Report</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">05</div><div class="step-dept">QC</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Test Certificate & Release</h4>
+          <p>Compile dispatch dossier: Mill Test Certs, Weld Map, NDT Reports, Dimensional Report, Paint DFT Record, Welder Qualification List. Issue Release Note. Affix QC release sticker. Customer witness inspection if required in QCP.</p>
+          <div class="step-tags"><span class="step-tag tag-out">OUTPUT: QC Dispatch Dossier, Release Note</span><span class="step-tag tag-doc">DOC: QC-F-005 Release Note</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">06</div><div class="step-dept">QC</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>NCR Management & CAPA</h4>
+          <p>NCR raised for any non-conformance. Disposition: Use As Is / Repair / Rework / Scrap. CAPA within 7 days for major NCRs. Root cause analysis (5-Why / Ishikawa). Effectiveness check after 30 days. Trend analysis monthly — top 5 NCR causes.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: NCR-F-006 Non-Conformance Report + CAPA</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISPATCH -->
+  <div id="dept-dispatch" class="dept-flow">
+    <div class="iso-ribbon"><strong>ISO 9001 Cl.8.5.4</strong> — Preservation of outputs. Packaging, storage, handling to protect quality through delivery. <strong style="color:#c8773a;margin-left:12px">AISC COSP Sec.7</strong> — Shipping, delivery, and erection: marking, bundling, protection.</div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">01</div><div class="step-dept">DISPATCH</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>FG Store & Packing</h4>
+          <p>Transfer QC-released material to FG store. Verify erection marks per AISC COSP (piece mark, weight, member ID). Pack per packing standard: wooden cradle for heavy sections, stretch-wrap for bundles, corner protectors. Attach packing list to each bundle/lift.</p>
+          <div class="step-tags"><span class="step-tag tag-in">INPUT: QC Release Note</span><span class="step-tag tag-doc">DOC: DSP-F-001 Packing List</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">02</div><div class="step-dept">DISPATCH</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Delivery Challan & E-Way Bill</h4>
+          <p>Generate Delivery Challan with HSN code, quantity, value. E-Way Bill generation via GST portal for consignment &gt;₹50,000. Attach with QC dossier. Two copies to transporter, one retained. Log transporter details, vehicle no., seal no.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: DSP-F-002 Delivery Challan + E-Way Bill</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">03</div><div class="step-dept">DISPATCH</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Dispatch & POD Tracking</h4>
+          <p>Loading supervision: sling points verified, no damage to coatings. Photo documentation of loaded vehicle. Track transit via transporter. Obtain signed POD from site. Update ERP dispatch date. Trigger invoice generation. Alert if no POD in 5 days.</p>
+          <div class="step-tags"><span class="step-tag tag-out">OUTPUT: Signed POD, Dispatch Record</span><span class="step-tag tag-doc">DOC: DSP-F-003 POD Register</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINANCE -->
+  <div id="dept-finance" class="dept-flow">
+    <div class="iso-ribbon"><strong>ISO 9001 Cl.9.1</strong> — Monitoring, measurement, analysis and evaluation. Financial KPIs as part of QMS performance measurement. Cost of poor quality tracking.</div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">01</div><div class="step-dept">BILLING</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Tax Invoice Generation (GST)</h4>
+          <p>Invoice triggered on POD / dispatch per contract terms. Include: HSN code, GSTIN, place of supply, IGST/CGST+SGST as applicable, TDS clause if applicable. E-Invoice (IRN + QR) for turnover &gt;₹10Cr threshold. Debit note / credit note for corrections.</p>
+          <div class="step-tags"><span class="step-tag tag-in">INPUT: DC, POD, SO</span><span class="step-tag tag-doc">DOC: INV-F-001 Sales Invoice</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">02</div><div class="step-dept">ACCOUNTS</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Accounts Receivable & Credit Control</h4>
+          <p>Post invoice to AR ledger. Age-wise analysis: current / 0-30 / 30-60 / 60-90 / &gt;90. Credit limit check before new order acceptance. Dunning letters at 30/60 days. Escalate to MD for &gt;90 day outstanding. Reconcile advances against invoices.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: AR-F-002 Ageing Report</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">03</div><div class="step-dept">COSTING</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>Job Cost Closure & Variance Analysis</h4>
+          <p>Roll up actual vs standard cost per job: material (with scrap recovery), labour hours × rate, overhead absorption, sub-contract, paint & consumables. Profitability report per job/customer/product. Variance &gt;5% triggers review. Feed into next estimate calibration.</p>
+          <div class="step-tags"><span class="step-tag tag-out">OUTPUT: Job P&L, Variance Report</span><span class="step-tag tag-doc">DOC: CST-F-003 Job Cost Sheet</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">04</div><div class="step-dept">FINANCE</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>GST Filing, TDS & Statutory Compliance</h4>
+          <p>Monthly GSTR-1 / GSTR-3B filing. Reconcile with GSTR-2B for ITC. TDS deduction under 194C for sub-contractors. TDS payment by 7th of next month. Quarterly TDS return 26Q. Annual audit support with job-wise cost data.</p>
+          <div class="step-tags"><span class="step-tag tag-doc">DOC: TAX-F-004 GST Register, TDS Register</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left"><div class="step-num">05</div><div class="step-dept">MIS</div></div>
+        <div class="step-mid"><div class="step-node"></div><div class="step-line"></div></div>
+        <div class="step-right">
+          <h4>MIS & Management Review (ISO Cl.9.3)</h4>
+          <p>Monthly MIS to management: Revenue vs target, OTD %, Scrap %, NCR trend, Cost of Poor Quality (COPQ), Machine utilization, Order book, Debtor days. Input to ISO Management Review Meeting. Action register with owners and dates.</p>
+          <div class="step-tags"><span class="step-tag tag-out">OUTPUT: MIS Dashboard, Management Review Minutes</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ MODULES ═══ -->
+<div id="modules" class="page">
+  <div class="hero">
+    <div><h1>ERP Module Map</h1><p>All 15 integrated modules with integration points</p></div>
+  </div>
+  <div class="module-grid">
+    <div class="module-card sales"><h3>01 · Sales & CRM</h3><p>Inquiry, Quotation, Contract Review, Sales Order, Customer Portal, Rate Contracts, Dispatch Planning</p><div class="module-status"><span class="dot"></span>Active · 47 open orders</div></div>
+    <div class="module-card sales"><h3>02 · Estimating & Costing</h3><p>BOM costing, labour routing cost, overhead absorption, sub-contract estimation, AISC-aligned cost codes</p><div class="module-status"><span class="dot"></span>Active · 12 live estimates</div></div>
+    <div class="module-card planning"><h3>03 · Planning & Scheduling</h3><p>MPS, MRP, Work Order release, Gantt scheduler, Capacity planning, Sub-contract scheduling, Bottleneck alerts</p><div class="module-status"><span class="dot warn"></span>3 orders at risk</div></div>
+    <div class="module-card planning"><h3>04 · Inventory & Stores</h3><p>RM / WIP / FG / Consumables, Multi-UOM, Heat no. tracking, Scrap & offcut, Lot traceability, MIV/MRV</p><div class="module-status"><span class="dot"></span>Active</div></div>
+    <div class="module-card planning"><h3>05 · Purchase & Procurement</h3><p>PR→PO workflow, AVL management, Vendor performance, GRN, Purchase returns, Sub-contract JW-PO</p><div class="module-status"><span class="dot"></span>Active · 8 pending GRNs</div></div>
+    <div class="module-card production"><h3>06 · Shop Floor / MES</h3><p>Job Cards, Operation booking, Time & attendance, Machine utilization, Scrap reporting, WIP tracking, Nesting</p><div class="module-status"><span class="dot"></span>23 jobs in progress</div></div>
+    <div class="module-card quality"><h3>07 · Quality Control</h3><p>ITP, Inward/In-process/Final inspection, NDT records, NCR/CAPA, Test certificates, AISC/AWS compliance</p><div class="module-status"><span class="dot warn"></span>5 open NCRs</div></div>
+    <div class="module-card planning"><h3>08 · Sub-contracting</h3><p>Job Work PO, material sent/received tracking, JW quality check, cost capture, gate entry integration</p><div class="module-status"><span class="dot"></span>Active</div></div>
+    <div class="module-card production"><h3>09 · Plant Maintenance</h3><p>Preventive maintenance schedule, Breakdown management, Spare parts, Downtime tracking, Calibration register</p><div class="module-status"><span class="dot warn"></span>2 PM overdue</div></div>
+    <div class="module-card hr"><h3>10 · HR & Payroll</h3><p>Attendance, Shift mgmt, Welder qualification register, Contract labour, Piece-rate incentives, ESI/PF</p><div class="module-status"><span class="dot"></span>Active</div></div>
+    <div class="module-card sales"><h3>11 · Dispatch & Logistics</h3><p>Packing list, Delivery Challan, E-way Bill, Transporter tracking, POD confirmation, Erection mark check</p><div class="module-status"><span class="dot"></span>Active</div></div>
+    <div class="module-card finance"><h3>12 · Sales Invoicing & AR</h3><p>GST invoice, E-invoice IRN, AR ageing, Credit control, Advance management, Payment reconciliation</p><div class="module-status"><span class="dot"></span>Active</div></div>
+    <div class="module-card finance"><h3>13 · Job Costing</h3><p>Actual vs standard, Material/Labour/OH/Sub-contract rollup, Scrap recovery, Job P&L, Variance alerts</p><div class="module-status"><span class="dot"></span>Active</div></div>
+    <div class="module-card finance"><h3>14 · Finance & Accounts</h3><p>GL, AP/AR, BRS, GST returns, TDS, Fixed assets, Budgeting, Cash flow, Audit trail</p><div class="module-status"><span class="dot"></span>Active</div></div>
+    <div class="module-card finance"><h3>15 · MIS & BI Dashboard</h3><p>Order book, OTD%, Scrap%, COPQ, Machine utilization, Customer profitability, Management review input</p><div class="module-status"><span class="dot"></span>Active</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ COMPLIANCE ═══ -->
+<div id="compliance" class="page">
+  <div class="hero">
+    <div><h1>Compliance Matrix</h1><p>AISC 360-22, AWS D1.1, ISO 9001:2015, ISO 45001:2018 — Clause-wise ERP mapping</p></div>
+  </div>
+  <div class="compliance-grid">
+    <div class="compliance-card">
+      <h4>🏗 AISC 360-22 / AISC COSP</h4>
+      <div class="comp-row"><span class="comp-code">AISC N2</span><span class="comp-desc">Fabricator quality requirements — covered by QC Module ITP & release workflow</span></div>
+      <div class="comp-row"><span class="comp-code">AISC N5</span><span class="comp-desc">Material identification & traceability — heat number tracking in Inventory module</span></div>
+      <div class="comp-row"><span class="comp-code">AISC N6</span><span class="comp-desc">Fabrication — WPS/PQR records in QC module, Job Card with operation-level sign-offs</span></div>
+      <div class="comp-row"><span class="comp-code">AISC N7</span><span class="comp-desc">Inspection — ITP with mandatory hold points before welding and final dispatch</span></div>
+      <div class="comp-row"><span class="comp-code">AISC COSP S7</span><span class="comp-desc">Shipping & delivery — Erection mark verification, packing list, DC in Dispatch module</span></div>
+      <div class="comp-row"><span class="comp-code">AWS D1.1</span><span class="comp-desc">Structural Welding — WPS/PQR library, Welder Qualification Register, Weld Map in QC</span></div>
+    </div>
+    <div class="compliance-card">
+      <h4>📋 ISO 9001:2015 Clause Mapping</h4>
+      <div class="comp-row"><span class="comp-code">Cl. 4.4</span><span class="comp-desc">QMS processes — L1 & L2 flowcharts document all process interactions and sequences</span></div>
+      <div class="comp-row"><span class="comp-code">Cl. 7.5</span><span class="comp-desc">Documented information — all forms (F-xxx) are controlled documents in ERP DMS</span></div>
+      <div class="comp-row"><span class="comp-code">Cl. 8.2</span><span class="comp-desc">Customer requirements — Contract Review Record (SO-F-004), RFQ-to-SO traceability</span></div>
+      <div class="comp-row"><span class="comp-code">Cl. 8.4</span><span class="comp-desc">External providers — AVL, Vendor Score Card, Sub-contract control in Purchase module</span></div>
+      <div class="comp-row"><span class="comp-code">Cl. 8.5.2</span><span class="comp-desc">Identification & traceability — heat no., lot no., erection mark tracked through all stages</span></div>
+      <div class="comp-row"><span class="comp-code">Cl. 8.7</span><span class="comp-desc">Nonconforming output — NCR module with quarantine, disposition, CAPA, effectiveness check</span></div>
+      <div class="comp-row"><span class="comp-code">Cl. 9.3</span><span class="comp-desc">Management review — MIS module feeds KPIs to management review meeting record</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">Controlled Documents Register</div>
+  <div class="card" style="padding:0">
+    <table>
+      <thead><tr><th>Doc Code</th><th>Document Name</th><th>Module</th><th>ISO Ref</th><th>Retention</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>QC-F-001</td><td>Inward Inspection Report</td><td>Quality</td><td>Cl.8.4 / 8.6</td><td>5 years</td><td><span class="status-chip chip-green">CURRENT</span></td></tr>
+        <tr><td>QC-F-002</td><td>ITP / Fit-up Record</td><td>Quality</td><td>Cl.8.5 / AISC N7</td><td>5 years</td><td><span class="status-chip chip-green">CURRENT</span></td></tr>
+        <tr><td>QC-F-003</td><td>Weld Visual + NDT Report</td><td>Quality</td><td>AWS D1.1 / Cl.8.5</td><td>5 years</td><td><span class="status-chip chip-green">CURRENT</span></td></tr>
+        <tr><td>WLD-F-003</td><td>Weld Record Sheet (WPS/PQR)</td><td>Production</td><td>AWS D1.1 / AISC N6</td><td>10 years</td><td><span class="status-chip chip-green">CURRENT</span></td></tr>
+        <tr><td>NCR-F-006</td><td>Non-Conformance Report + CAPA</td><td>Quality</td><td>Cl.8.7 / 10.2</td><td>5 years</td><td><span class="status-chip chip-green">CURRENT</span></td></tr>
+        <tr><td>PUR-F-001</td><td>Approved Vendor List</td><td>Purchase</td><td>Cl.8.4.1</td><td>Current + 3yr</td><td><span class="status-chip chip-green">CURRENT</span></td></tr>
+        <tr><td>SO-F-004</td><td>Contract Review Record</td><td>Sales</td><td>Cl.8.2.3</td><td>5 years</td><td><span class="status-chip chip-green">CURRENT</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ ORDERS ═══ -->
+<div id="orders" class="page">
+  <div class="hero"><div><h1>Sales & Order Management</h1><p>RFQ → Quote → Order → BOM Handover</p></div></div>
+  <div class="two-col mb16">
+    <div class="card">
+      <div class="section-title">New Inquiry / RFQ</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Inquiry No.</label><input type="text" value="INQ-2024-0312" readonly/></div>
+        <div class="form-group"><label>Date</label><input type="date" value="2024-04-22"/></div>
+        <div class="form-group"><label>Customer</label><select><option>Larsen & Toubro</option><option>Tata Projects</option><option>BHEL</option><option>NPCIL</option></select></div>
+        <div class="form-group"><label>Item Description</label><input type="text" placeholder="e.g. MS Stair Stringers with Grating"/></div>
+        <div class="form-group"><label>Drawing No.</label><input type="text" placeholder="e.g. LT-STR-012 Rev C"/></div>
+        <div class="form-group"><label>Material Spec</label><select><option>IS 2062 Gr.B</option><option>IS 2062 Gr.E250</option><option>ASTM A36</option><option>ASTM A572 Gr.50</option></select></div>
+        <div class="form-group"><label>Quantity (MT)</label><input type="number" value="12.5"/></div>
+        <div class="form-group"><label>Required By</label><input type="date"/></div>
+        <div class="form-group"><label>AISC Standard</label><select><option>AISC 360-22</option><option>AISC 341-22 (Seismic)</option><option>IS 800:2007</option></select></div>
+      </div>
+      <div class="mt16" style="display:flex;gap:10px">
+        <button class="btn btn-primary">SAVE & ASSIGN TO ESTIMATING</button>
+        <button class="btn btn-outline">SAVE DRAFT</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">Quote Summary</div>
+      <table>
+        <thead><tr><th>Quote #</th><th>Customer</th><th>Value</th><th>Validity</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>QT-2024-089</td><td>L&T</td><td>₹18.4L</td><td>15 May</td><td><span class="status-chip chip-yellow">AWAITING PO</span></td></tr>
+          <tr><td>QT-2024-088</td><td>BHEL</td><td>₹42.1L</td><td>30 Apr</td><td><span class="status-chip chip-blue">NEGOTIATION</span></td></tr>
+          <tr><td>QT-2024-087</td><td>Shapoorji</td><td>₹9.8L</td><td>10 May</td><td><span class="status-chip chip-green">PO RECEIVED</span></td></tr>
+          <tr><td>QT-2024-086</td><td>NPCIL</td><td>₹67.3L</td><td>05 May</td><td><span class="status-chip chip-yellow">TECH REVIEW</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PRODUCTION ═══ -->
+<div id="production" class="page">
+  <div class="hero"><div><h1>Production / MES</h1><p>Shop Floor Execution · Job Cards · Work Centre Loading</p></div></div>
+  <div class="two-col mb16">
+    <div class="card">
+      <div class="section-title">Active Job Cards</div>
+      <table>
+        <thead><tr><th>Job #</th><th>Item</th><th>Operation</th><th>Operator</th><th>Hours Booked</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>JC-4821</td><td>Stair Stringer</td><td>Welding</td><td>Suresh W.</td><td>6.5 / 8.0</td><td><span class="status-chip chip-yellow">IN PROGRESS</span></td></tr>
+          <tr><td>JC-4820</td><td>Handrail</td><td>Fitting</td><td>Rajesh F.</td><td>3.0 / 4.0</td><td><span class="status-chip chip-yellow">IN PROGRESS</span></td></tr>
+          <tr><td>JC-4819</td><td>Grating Panel</td><td>Cutting</td><td>Anand C.</td><td>4.0 / 4.0</td><td><span class="status-chip chip-green">COMPLETE → QC</span></td></tr>
+          <tr><td>JC-4818</td><td>Pipe Support</td><td>Painting</td><td>Venkat P.</td><td>2.0 / 3.5</td><td><span class="status-chip chip-yellow">IN PROGRESS</span></td></tr>
+          <tr><td>JC-4817</td><td>Structural Frame</td><td>Grinding</td><td>Mohan G.</td><td>1.5 / 2.0</td><td><span class="status-chip chip-yellow">IN PROGRESS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="section-title">Work Centre Loading</div>
+      <table>
+        <thead><tr><th>Work Centre</th><th>Capacity (hrs)</th><th>Loaded (hrs)</th><th>Utilization</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Welding Bay 1</td><td>80</td><td>78</td><td>98%</td><td><span class="status-chip chip-red">OVERLOADED</span></td></tr>
+          <tr><td>Welding Bay 2</td><td>80</td><td>62</td><td>78%</td><td><span class="status-chip chip-green">NORMAL</span></td></tr>
+          <tr><td>Fitting Bay</td><td>120</td><td>95</td><td>79%</td><td><span class="status-chip chip-green">NORMAL</span></td></tr>
+          <tr><td>CNC Plasma</td><td>40</td><td>38</td><td>95%</td><td><span class="status-chip chip-yellow">HIGH</span></td></tr>
+          <tr><td>Paint Booth</td><td>60</td><td>41</td><td>68%</td><td><span class="status-chip chip-green">NORMAL</span></td></tr>
+          <tr><td>Assembly Bay</td><td>100</td><td>55</td><td>55%</td><td><span class="status-chip chip-blue">AVAILABLE</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ QUALITY ═══ -->
+<div id="quality" class="page">
+  <div class="hero"><div><h1>Quality Management</h1><p>ISO 9001:2015 + AISC N Chapter + AWS D1.1 Compliant QMS</p></div></div>
+  <div class="two-col mb16">
+    <div class="card">
+      <div class="section-title">NCR Register</div>
+      <table>
+        <thead><tr><th>NCR #</th><th>Job</th><th>Stage</th><th>Finding</th><th>Disposition</th><th>CAPA Due</th></tr></thead>
+        <tbody>
+          <tr><td>NCR-048</td><td>JO-0198</td><td>Final</td><td>Undercut &gt;1mm AWS</td><td><span class="status-chip chip-red">REWORK</span></td><td>25 Apr</td></tr>
+          <tr><td>NCR-047</td><td>JO-0197</td><td>In-Process</td><td>Dim ±1.5mm</td><td><span class="status-chip chip-yellow">UAI</span></td><td>26 Apr</td></tr>
+          <tr><td>NCR-046</td><td>JO-0195</td><td>Inward</td><td>MTC mismatch</td><td><span class="status-chip chip-red">RETURN TO VENDOR</span></td><td>24 Apr</td></tr>
+          <tr><td>NCR-045</td><td>JO-0193</td><td>Painting</td><td>DFT below 75μm</td><td><span class="status-chip chip-yellow">REWORK</span></td><td>27 Apr</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="section-title">Welder Qualification Register (AWS D1.1)</div>
+      <table>
+        <thead><tr><th>Welder ID</th><th>Name</th><th>Process</th><th>Position</th><th>Qualified Until</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>WQ-001</td><td>Suresh K.</td><td>SMAW / GMAW</td><td>1G, 2G, 3G</td><td>Dec 2024</td><td><span class="status-chip chip-green">VALID</span></td></tr>
+          <tr><td>WQ-002</td><td>Ramesh P.</td><td>SMAW</td><td>1G, 2G</td><td>Sep 2024</td><td><span class="status-chip chip-green">VALID</span></td></tr>
+          <tr><td>WQ-003</td><td>Ajay M.</td><td>FCAW</td><td>1G, 2G, 3G, 4G</td><td>Mar 2024</td><td><span class="status-chip chip-red">EXPIRED</span></td></tr>
+          <tr><td>WQ-004</td><td>Prakash S.</td><td>GMAW</td><td>1G, 2G</td><td>Aug 2024</td><td><span class="status-chip chip-yellow">EXPIRING SOON</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ INVENTORY ═══ -->
+<div id="inventory" class="page">
+  <div class="hero"><div><h1>Inventory & Stores</h1><p>Heat Number Traceability · AISC N5 Compliant · Multi-UOM</p></div></div>
+  <div class="card" style="padding:0">
+    <table>
+      <thead><tr><th>Material Code</th><th>Description</th><th>Grade</th><th>Heat No.</th><th>Stock (MT)</th><th>Reserved</th><th>Available</th><th>QC Status</th></tr></thead>
+      <tbody>
+        <tr><td>RM-MS-001</td><td>MS Plate 12mm</td><td>IS 2062 E250B</td><td>HT-2024-5512</td><td>8.4</td><td>5.2</td><td>3.2</td><td><span class="status-chip chip-green">RELEASED</span></td></tr>
+        <tr><td>RM-MS-002</td><td>MS Plate 8mm</td><td>IS 2062 E250B</td><td>HT-2024-5498</td><td>3.1</td><td>3.1</td><td>0.0</td><td><span class="status-chip chip-green">RELEASED</span></td></tr>
+        <tr><td>RM-AN-001</td><td>ISA 75×75×8</td><td>IS 2062 E250</td><td>HT-2024-5480</td><td>2.8</td><td>1.5</td><td>1.3</td><td><span class="status-chip chip-green">RELEASED</span></td></tr>
+        <tr><td>RM-CH-001</td><td>ISMC 150</td><td>IS 2062 E250</td><td>HT-2024-5510</td><td>1.2</td><td>0</td><td>1.2</td><td><span class="status-chip chip-yellow">QC HOLD</span></td></tr>
+        <tr><td>RM-PL-003</td><td>MS Plate 6mm</td><td>IS 2062 E250B</td><td>HT-2024-5502</td><td>4.6</td><td>2.1</td><td>2.5</td><td><span class="status-chip chip-green">RELEASED</span></td></tr>
+        <tr><td>RM-RB-001</td><td>ISMB 200</td><td>IS 2062 E350</td><td>PENDING</td><td>0.0</td><td>0</td><td>0.0</td><td><span class="status-chip chip-red">AWAITING GRN</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ FINANCE ═══ -->
+<div id="finance" class="page">
+  <div class="hero"><div><h1>Finance & Accounts</h1><p>Job Costing · GST · AR/AP · MIS</p></div></div>
+  <div class="three-col mb16">
+    <div class="kpi" style="border-top-color:#9a6dd4"><div class="kpi-label">Revenue MTD</div><div class="kpi-val">₹2.4Cr</div><div class="kpi-sub">↑ 12% vs target</div></div>
+    <div class="kpi" style="border-top-color:#9a6dd4"><div class="kpi-label">Outstanding AR</div><div class="kpi-val">₹4.8Cr</div><div class="kpi-sub warn">₹82L &gt;60 days</div></div>
+    <div class="kpi" style="border-top-color:#9a6dd4"><div class="kpi-label">COPQ MTD</div><div class="kpi-val">₹1.4L</div><div class="kpi-sub down">↑ Rework cost rising</div></div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="section-title">Job Costing Summary</div>
+      <table>
+        <thead><tr><th>Job #</th><th>Std Cost</th><th>Actual Cost</th><th>Variance</th><th>Margin</th></tr></thead>
+        <tbody>
+          <tr><td>JO-0190 (Closed)</td><td>₹12.4L</td><td>₹11.8L</td><td style="color:#3aad7a">+₹0.6L</td><td style="color:#3aad7a">22.4%</td></tr>
+          <tr><td>JO-0188 (Closed)</td><td>₹8.1L</td><td>₹9.2L</td><td style="color:#c84a4a">-₹1.1L</td><td style="color:#c84a4a">9.8%</td></tr>
+          <tr><td>JO-0185 (Closed)</td><td>₹31.5L</td><td>₹30.1L</td><td style="color:#3aad7a">+₹1.4L</td><td style="color:#3aad7a">19.2%</td></tr>
+          <tr><td>JO-0182 (Closed)</td><td>₹6.8L</td><td>₹7.4L</td><td style="color:#c84a4a">-₹0.6L</td><td style="color:#d4a832">14.1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="section-title">AR Ageing</div>
+      <table>
+        <thead><tr><th>Customer</th><th>Current</th><th>0-30d</th><th>30-60d</th><th>&gt;60d</th></tr></thead>
+        <tbody>
+          <tr><td>L&T</td><td>₹45L</td><td>₹22L</td><td>₹8L</td><td style="color:#c84a4a">₹15L</td></tr>
+          <tr><td>Tata Projects</td><td>₹28L</td><td>₹18L</td><td>₹5L</td><td style="color:#3aad7a">₹0</td></tr>
+          <tr><td>BHEL</td><td>₹62L</td><td>₹31L</td><td>₹18L</td><td style="color:#c84a4a">₹42L</td></tr>
+          <tr><td>NPCIL</td><td>₹18L</td><td>₹12L</td><td>₹0</td><td style="color:#3aad7a">₹0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(el) el.classList.add('active');
+}
+function showDept(id, el) {
+  document.querySelectorAll('.dept-flow').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.dept-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('dept-'+id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
